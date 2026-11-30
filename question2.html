@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>questionnAIr!</title> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <button class="btn-back" onclick="history.back()">&laquo;</button>
+        <div class="vn-container">
+
+            <img src="assets/character_base.png" class="character-sprite">
+
+
+            <div class="dialogue-box">
+            <div class="name-tag">TBD</div>
+            <p class="dialogue-text">sooooo, what’s your favorite color?</p>
+            </div>
+
+            <div class="options-grid">
+                <button class="option-btn" onclick="handleColorSubmit(event)">green</button>
+                <button class="option-btn" onclick="handleColorSubmit(event)">blue</button>
+                <button class="option-btn" onclick="handleColorSubmit(event)">purple</button>
+                <!----on click set colourData.choice to the selected color------>
+            </div>
+        </div>
+        <script>
+
+            var colourData = {
+                choice: null
+            }
+            function handleColorSubmit(event) {
+                event.preventDefault();
+                colourData.choice = event.target.textContent;
+                console.log(colourData);
+                localStorage.setItem("colourData", JSON.stringify(colourData));
+                window.location.href = "answer2.html";
+            }
+        </script>
+    </body>
+</html>
+

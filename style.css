@@ -15,7 +15,10 @@ body{
     padding: 20px;
 }
 
-/* Main two-column container */
+/* =========================================
+   PAGE 1: INTRO SCREEN
+   ========================================= */
+/* two-column container */
 .scene-container {
     display: flex;
     align-items: center;
@@ -23,7 +26,7 @@ body{
     width: 100%;
 }
 
-/* Left column: Character */
+/* left column: Character */
 .character-box {
     width: 100%;
     display: flex;
@@ -36,7 +39,7 @@ body{
     height: auto;
 }
 
-/* Right column: Bubble + Buttons */
+/* right column: Bubble + Buttons */
 .dialogue-column {
     width: 100%;
     display: flex;
@@ -45,7 +48,7 @@ body{
 }
 
 
-/* White Speech Bubble */
+/* bubble */
 .speech-bubble {
     position: relative;
     background: #ffffff;
@@ -62,11 +65,10 @@ body{
     margin-bottom: 35px;
 }
 
-/* Speech Bubble Tail */
+/* tail */
 .speech-bubble::before {
     content: "";
     position: absolute;
-    
     bottom: -20px;
     left: 35px;
     border-width: 28px 28px 0 0;
@@ -75,7 +77,8 @@ body{
     transform: rotate(25deg);
 }
 
-/* Primary Pill Button */
+
+/* primary button */
 .btn-ready {
     background-color: #7c8d80;
     color: #ffffff;
@@ -96,6 +99,7 @@ body{
 /* Secondary Link */
 .link-skip {
     margin-top: 14px;
+
     color: #6b7b6e;
     font-size: 0.9rem;
     font-weight: 600;
@@ -117,3 +121,136 @@ body{
     }
 }
 
+/* =========================================
+   PAGE 2+: VISUAL NOVEL DIALOGUE SCREENS
+   ========================================= */
+/*for question and other pages*/
+/* Main centered wrapper */
+body.vn-page {
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 5vh;
+}
+
+.btn-back {
+  position: absolute;
+  top: 3vh;
+  left: 2vw;
+  background-color: transparent;
+  border: 0.15vw solid #7c8d80;
+  color: #5b6b5e;
+  border-radius: 0.4vw;
+  padding: 0.4vw 0.8vw;
+  font-size: 1vw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-back:hover {
+  background-color: rgba(124, 141, 128, 0.2);
+}
+
+.vn-container {
+  width: 72%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.character-sprite {
+  width: 34%;
+  height: auto;
+  margin-bottom: -8%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dialogue-box {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 2.2vw;
+  padding: 4.5% 4% 4% 4%;
+  z-index: 2;
+  box-shadow: 0 0.5vw 1.5vw rgba(0, 0, 0, 0.04);
+}
+
+.name-tag {
+  position: absolute;
+  top: -1.6vw;
+  left: 2%;
+  background-color: #ffffff;
+  border: 0.2vw solid #7c8d80;
+  color: #111111;
+  border-radius: 999px;
+  padding: 0.45vw 4.5vw;
+  font-size: 1.1vw;
+  font-weight: 800;
+  letter-spacing: 0.05vw;
+}
+
+.dialogue-text {
+  color: #111111;
+  font-size: 2vw;
+  font-weight: 700;
+}
+
+.input-form {
+  width: 100%;
+  margin-top: 1.8%;
+  z-index: 2;
+}
+
+.name-input {
+  width: 100%;
+  background-color: #a3b3a1;
+  border: 0.2vw solid #7c8d80;
+  border-radius: 1.5vw;
+  padding: 1.6% 2.5%;
+  font-size: 1.35vw;
+  font-weight: 600;
+  color: #111111;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.name-input::placeholder {
+  color: #7c8d80;
+}
+
+.name-input:focus {
+  background-color: #abbba9;
+  border-color: #5b6b5e;
+}
+
+/* =========================================
+   QUESTION VIEW: 3 OPTION BUTTONS
+   ========================================= */
+.options-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.2%;
+  width: 100%;
+  margin-top: 1.8%;
+  z-index: 2;
+}
+
+.option-btn {
+  flex: 1;
+  background-color: #7c8d80;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.4vw;
+  padding: 2.2% 1%;
+  font-size: 1.35vw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.option-btn:hover {
+  background-color: #69796d;
+  transform: translateY(-0.2vw);
+}

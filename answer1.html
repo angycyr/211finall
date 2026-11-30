@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>questionnAIr!</title> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="scene-container">
+            <!-- Replace src with your transparent PNG character drawing -->
+            <div class="character-box">
+            <img src="assets/character_base.png" alt="character regular sprite">
+            </div>
+
+            <div class="dialogue-column">
+            <div class="speech-bubble">
+                 <span class="display-name">friend</span>, huh? its so nice to meet you! this feels like the start to a blossoming friendship. let's get to know each other a little better. i have a few questions for you, tehe!
+            </div>
+
+            <button class="btn-ready" onclick="location.href='question2.html'">CONTINUE</button>
+
+            </div>
+        </div>
+        <script>
+            // 1. Grab the saved name (or fall back to 'friend' if they skipped Page 2)
+            var savedName = localStorage.getItem('playerName') || 'friend';
+
+            // 2. Find every <span class="display-name"> on the page and replace its text
+            document.querySelectorAll('.display-name').forEach(element => {
+            element.textContent = savedName;
+            });
+        </script>
+    </body>
+</html>

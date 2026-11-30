@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>questionnAIr!</title> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="scene-container">
+            <!-- Replace src with your transparent PNG character drawing -->
+            <div class="character-box">
+            <img src="assets/character_base.png" alt="character regular sprite">
+            </div>
+
+            <div class="dialogue-column">
+            <div class="speech-bubble">
+                <p>omg! <span id="selected-animal"></span> are soooooooooooooo cute! ive been thinking of getting one as a pet; which pet store should i go to get stuff for it? maybe i should order them online.</p>
+            </div>
+
+            <button class="btn-ready" onclick="location.href='question2.html'">CONTINUE</button>
+
+            </div>
+        </div>
+        <script>
+            // 1. Grab the saved animal
+            var animalData = JSON.parse(localStorage.getItem("animalData"));
+
+            document.getElementById("selected-animal").textContent = animalData.choice;
+        </script>
+    </body>
+</html>
