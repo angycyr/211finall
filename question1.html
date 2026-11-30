@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>questionnAIr!</title> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <button class="btn-back" onclick="history.back()">&laquo;</button>
+            <div class="vn-container">
+            <!-- Character drawing (use a transparent PNG) -->
+            <img src="assets/character_base.png" class="character-sprite">
+
+            <!-- White Dialogue Box -->
+            <div class="dialogue-box">
+            <div class="name-tag">TBD</div>
+            <p class="dialogue-text">sooooo, what’s your name?</p>
+            </div>
+
+            <!-- Name Input Box (Press Enter to submit) -->
+            <form class="input-form" onsubmit="handleNameSubmit(event)">
+            <input 
+                type="text" 
+                id="userName" 
+                class="name-input" 
+                placeholder="enter your name" 
+                required 
+                autocomplete="off"
+            >
+            </form>
+        </div>
+         <script>
+    function handleNameSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      if (name) {
+        // Saves the user's name so you can use it in future dialogue!
+        localStorage.setItem('playerName', name);
+        alert(`Nice to meet you, ${name}!`);
+        // window.location.href = 'page3.html'; // Uncomment to go to next page
+      }
+    }
+  </script>
+    </body>
+</html>
