@@ -1,6 +1,6 @@
 * {
     box-sizing: border-box;
-    margin: 30;
+    margin: 0;
     padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
@@ -13,6 +13,7 @@ body{
     justify-content: center;
     align-items: center;
     padding: 20px;
+    overflow-x: hidden;
 }
 
 /* =========================================
@@ -24,6 +25,7 @@ body{
     align-items: center;
     gap: 10px;
     width: 100%;
+    max-width: 1200px;
 }
 
 /* left column: Character */
@@ -314,5 +316,144 @@ body.vn-page {
 @media (prefers-reduced-motion: reduce) {
   .animated {
     animation: none;
+  }
+}
+
+/* Mobile and small-tablet layouts */
+@media (max-width: 768px) {
+  body {
+    min-height: 100dvh;
+    padding: 16px;
+  }
+
+  .scene-container {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .character-box {
+    max-height: 42dvh;
+  }
+
+  .character-box img {
+    max-width: 300px;
+    max-height: 42dvh;
+  }
+
+  .dialogue-column {
+    max-width: 560px;
+  }
+
+  .speech-bubble {
+    padding: 24px 20px;
+    border-radius: 28px;
+    font-size: 1rem;
+    line-height: 1.35;
+    margin-bottom: 18px;
+  }
+
+  .speech-bubble::before {
+    bottom: -14px;
+    left: 28px;
+    border-width: 20px 20px 0 0;
+  }
+
+  .btn-ready {
+    min-height: 48px;
+    padding: 12px 28px;
+  }
+
+  .vn-container {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .character-sprite {
+    width: 45%;
+    max-width: 220px;
+    margin-bottom: -7%;
+  }
+
+  .leaving-character,
+  .exit-character {
+    top: 0;
+    transform: none;
+  }
+
+  .dialogue-box {
+    border-radius: 18px;
+    padding: 28px 18px 18px;
+  }
+
+  .name-tag {
+    top: -16px;
+    left: 18px;
+    border-width: 2px;
+    padding: 6px 22px;
+    font-size: 0.85rem;
+  }
+
+  .dialogue-text {
+    font-size: 1.1rem;
+  }
+
+  .input-form {
+    margin-top: 12px;
+  }
+
+  .name-input {
+    min-height: 48px;
+    border-width: 2px;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 1rem;
+  }
+
+  .options-grid {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .option-btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  .option-btn:hover {
+    transform: none;
+  }
+
+  .btn-back {
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    border-width: 2px;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 1rem;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: 10px;
+  }
+
+  .character-box img {
+    max-width: 260px;
+  }
+
+  .speech-bubble {
+    font-size: 0.95rem;
+  }
+
+  .dialogue-text {
+    font-size: 1rem;
   }
 }
