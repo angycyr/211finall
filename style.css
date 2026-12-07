@@ -257,3 +257,62 @@ body.vn-page {
   background-color: #69796d;
   transform: translateY(-0.2vw);
 }
+
+/* ======================================
+   CSS animation “floating-animation” — made with Studio CSS
+   How to use:
+   1. Paste this block into the page's style sheet.
+   2. Add class="animated" to the element to animate.
+   CSS only: no dependency, no JavaScript.
+   ====================================== */
+
+/* 1) THE KEYFRAMES
+   Each stop (in %) describes the element's state at that moment of the cycle;
+   the browser works out every in-between state by itself. */
+@keyframes floating-animation {
+  /* 0% — starting state */
+  0% {
+    /* original vertical position */
+    transform: translateY(0px);
+  }
+  /* 50% — reached at 1.5s */
+  50% {
+    /* shifts 18px up */
+    transform: translateY(-18px);
+  }
+  /* 100% — end state */
+  100% {
+    /* original vertical position */
+    transform: translateY(0px);
+  }
+}
+
+/* 2) THE RULE THAT APPLIES THE ANIMATION
+   Trigger — automatic: the animation starts by itself as soon as the element is displayed. */
+.animated {
+  /* links the element to the @keyframes block “floating-animation” defined above */
+  animation-name: floating-animation;
+  /* one full cycle lasts 3s */
+  animation-duration: 3s;
+  /* pace between two keyframes: slow start and end, fast middle */
+  animation-timing-function: ease-in-out;
+  /* repeats endlessly */
+  animation-iteration-count: infinite;
+}
+
+/* 3) ACCESSIBILITY
+   If the person has asked their system to reduce motion,
+   the animation is removed. */
+@media (prefers-reduced-motion: reduce) {
+  .animated {
+    animation: none;
+  }
+}
+
+.centered-item {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+}
