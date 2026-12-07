@@ -89,6 +89,8 @@ body{
 
     font-size: 1.15rem;
     font-weight: 700;
+
+    z-index: 1;
 }
 
 .btn-ready:hover {
