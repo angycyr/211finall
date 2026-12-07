@@ -164,8 +164,8 @@ body.vn-page {
 
 .exit-character {
   position: relative;
-  top: 1300px;
-  transform: scale(4);
+  top: 500px;
+  transform: scale(3);
   transform-origin: bottom center;
 }
 
